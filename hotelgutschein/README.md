@@ -1,4 +1,6 @@
-# Hotelgutschein-Plattform Österreich & Deutschland – Projektunterlagen
+# MeinHotel Gutschein – Projektunterlagen (Österreich & Deutschland)
+
+Eigenständige Plattform (eigene Gesellschaft und Marke) für Hotel-Wertgutscheine. ÖHV-Mitglieder erhalten als Partnerhotels Vorzugskonditionen.
 
 | Dokument | Inhalt |
 | --- | --- |

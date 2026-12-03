@@ -1,6 +1,6 @@
-# Anforderungskatalog – Hotelgutschein-Plattform Österreich & Deutschland
+# Anforderungskatalog – MeinHotel Gutschein (Österreich & Deutschland)
 
-> Stand: 3. Dezember 2026 · Version 0.2 (Fokus AT + DE, Einlösung in einem Hotel)
+> Stand: 3. Dezember 2026 · Version 0.3 (eigene Gesellschaft und Marke, Provisionsgruppen, Käuferrabatte)
 > Priorität: **M** = Muss (MVP), **S** = Soll (Phase 2), **K** = Kann (Phase 3)
 > Bezug: [KONZEPT.md](./KONZEPT.md)
 
@@ -20,7 +20,10 @@
 | F-SHOP-08 | Rechnung bzw. Kaufbeleg als PDF per E-Mail | M |
 | F-SHOP-09 | Sprachen de-AT, de-DE (MVP), en (Phase 2); Währung ausschließlich EUR; Käuferland AT/DE wird im Checkout erfasst | M |
 | F-SHOP-10 | Firmenkunden: Sammelbestellung (CSV-Upload von Empfängern), Rechnung auf Firma | K |
-| F-SHOP-11 | Rabattcodes/Aktionen (z. B. +10 % Bonuswert), getrennt im Ledger als Bonus verbucht | S |
+| F-SHOP-11 | Rabattcode-Feld im Checkout und Rabatt-Links (`/r/<slug>`), die den Code automatisch setzen (Persistenz bis Kaufabschluss, max. 30 Tage) | M |
+| F-SHOP-12 | Checkout zeigt Gutscheinwert, Rabatt (inkl. erreichter Staffelstufe und Hinweis „ab X € weitere Y %") und Zahlbetrag; Beleg weist alle drei aus | M |
+| F-SHOP-13 | Co-Branding-Landingpage je Rabattkampagne (Partnerlogo, Text, voreingestellter Code) | S |
+| F-SHOP-14 | Zugangsprüfung je Kampagne: offen, E-Mail-Domain (mit Bestätigungsmail an diese Adresse), importierte E-Mail-Liste oder Einzelcode | M |
 
 ### 1.2 Gutschein-Ausgabe
 
@@ -56,13 +59,14 @@
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| F-HOT-01 | Selbstregistrierung mit Land (AT/DE), Stammdaten, UID/USt-IdNr. (VIES-Prüfung), Firmenbuch/Handelsregister, IBAN, Bildern, Beschreibung, Tags, AGB-Zustimmung (Partnervertrag, versioniert) | M |
+| F-HOT-01 | Selbstregistrierung mit Land (AT/DE), optional ÖHV-Mitgliedsnummer bzw. Zugehörigkeit zu einer Partnergruppe, Stammdaten, UID/USt-IdNr. (VIES-Prüfung), Firmenbuch/Handelsregister, IBAN, Bildern, Beschreibung, Tags, AGB-Zustimmung (Partnervertrag, versioniert) | M |
 | F-HOT-02 | Mehrere Benutzer je Hotel mit Rollen (Owner, Rezeption, Buchhaltung); 2FA Pflicht für Owner/Buchhaltung | M |
 | F-HOT-03 | Gutschein prüfen per QR-Scan (Kamera im Browser) oder Code-Eingabe → Restwert, Gültigkeit, Status, Bindung; **ohne** Käuferdaten. Ist der Gutschein an ein anderes Hotel gebunden: Anzeige „nur in Hotel Y einlösbar", Einlösung gesperrt | M |
 | F-HOT-04 | Einlösen (voll oder Teilbetrag) nach PIN-Eingabe, Pflichtfeld Buchungs-/Rechnungsnummer; bei offenem Gutschein Bestätigungsdialog „Gutschein wird an Ihr Hotel gebunden" | M |
 | F-HOT-05 | Storno einer Einlösung innerhalb eines konfigurierbaren Zeitfensters (Default 24 h) | M |
 | F-HOT-06 | Reservierung (Hold) eines Betrags bei Buchung; Capture oder Release; automatische Freigabe nach Ablauf | S |
 | F-HOT-07 | Übersicht Einlösungen, Abrechnungen, Belege (PDF), Export CSV | M |
+| F-HOT-11 | Anzeige der aktuell gültigen Provision mit Herkunft (Standard, Gruppe „ÖHV-Mitglied", individuell), Gültigkeit und angekündigten Änderungen | M |
 | F-HOT-08 | Teilnahme pausieren (z. B. Saisonschließung); Hinweis, dass gebundene Restwerte nach Ablauf der Freigabefrist für alle Hotels freigegeben werden | M |
 | F-HOT-09 | API (REST + Webhooks) für PMS-Integration, API-Keys pro Hotel | K |
 | F-HOT-10 | Hotelprofil für die öffentliche Hotelsuche pflegen (Freigabe durch Admin bei Änderungen) | S |
@@ -73,7 +77,16 @@
 |---|---|---|
 | F-ADM-01 | Dashboard mit KPIs (verkauft, eingelöst, offener Float, davon offen/gebunden, Breakage, nach Land, Bundesland, Thema, Zeitraum) | M |
 | F-ADM-02 | Hotel-Onboarding-Queue: prüfen, Rückfrage, freischalten, ablehnen, pausieren, kündigen (mit Statusverlauf) | M |
-| F-ADM-03 | Provisionsmodelle anlegen (Prozent + Fix, Gültigkeitszeitraum, Geltung global/Thema/Hotel) und zuordnen | M |
+| F-ADM-03 | Provision: Standard-Provision, **Provisionsgruppen** (z. B. „ÖHV-Mitglied") und **hotelindividuelle Konditionen**; jeweils Prozent, optional Fixgebühr je Einlösung und Staffel nach Jahreseinlösung; Gültigkeit von/bis; versioniert | M |
+| F-ADM-03a | Vorrangregel: Hotel-individuell > Gruppe > Standard; bei mehreren Gruppen die günstigste (konfigurierbar: Priorität). Maßgeblich ist die am Einlösetag gültige Kondition; jede Einlösung speichert die angewandte Regel-Version | M |
+| F-ADM-03b | Gruppenmitgliedschaft verwalten: Zuordnung, Mitgliedsnummer, Nachweis, geprüft am/von, gültig bis; Erinnerung zur jährlichen Prüfung; bei Ablauf Rückfall auf Standard ab nächster Abrechnungsperiode mit Vorankündigung an das Hotel | M |
+| F-ADM-03c | Import/Abgleich einer Mitgliederliste (CSV) zur Prüfung der ÖHV-Mitgliedschaft; Treffer werden zur Bestätigung vorgeschlagen, nicht automatisch übernommen | S |
+| F-ADM-03d | Simulation: „Welche Provision gilt für Hotel X am Datum Y und warum?" | M |
+| F-ADM-15 | Rabattkampagnen: CRUD mit Art (Prozent/Fix), **Staffel nach Bestellwert oder Menge**, Zeitraum, Limits (gesamt, je Käufer:in, max. Rabatt je Bestellung), Budget-Deckel, Themen- und Betragsfilter, Zugangsregel, Co-Finanzierungsanteil, Übertragungssperre (optional), aktiv/inaktiv | M |
+| F-ADM-16 | Codes und Links erzeugen: ein Sammelcode, Rabatt-Link mit Slug, N Einzelcodes (CSV-Export); Codes deaktivierbar | M |
+| F-ADM-17 | Margenvorschau je Kampagne: erwarteter Deckungsbeitrag = durchschnittliche Provision − Rabatt − PSP-Kosten (± Co-Finanzierung); Warnung, wenn negativ; Freigabe einer negativen Kampagne nur mit Begründung | M |
+| F-ADM-18 | Kampagnenauswertung: Nutzungen, Umsatz (Gutscheinwert/bezahlt), Rabattsumme, Budgetverbrauch, Einlösequote; Co-Finanzierungsabrechnung an den Partner (Rechnung/Export) | S |
+| F-ADM-19 | Partnerzugang (read-only) für Rabattpartner: Nutzung und Budget der eigenen Kampagne, Einzelcodes laden, keine Kundendaten außer Anzahl | K |
 | F-ADM-04 | Gutscheinsuche (Code, letzte 4 Zeichen, E-Mail, Bestellnr.), Detail mit vollständigem Ledger | M |
 | F-ADM-05 | Gutschein sperren/entsperren, Gültigkeit verlängern, Hotelbindung lösen (mit Begründung), manuelle Korrekturbuchung (**4-Augen-Prinzip**, Begründung Pflicht) | M |
 | F-ADM-06 | Bestellungen: Rückerstattung (Widerruf 14 Tage, nur nicht eingelöste Beträge), Chargeback-Handling | M |
@@ -81,17 +94,17 @@
 | F-ADM-08 | Abrechnungslauf: Vorschau → Freigabe → Belege erzeugen → Auszahlung/Export (SEPA pain.001, CSV, BMD für AT, DATEV für DE); Provisionsrechnung an DE-Hotels mit Reverse-Charge-Vermerk, falls der Betreiber in AT sitzt | M |
 | F-ADM-09 | Globale Einstellungen: Presets, Min/Max, Gültigkeit je Käuferland, Hotelbindung an/aus, Freigabefrist bei Hotelpause, Storno-Fenster, Steuersätze AT/DE, Zahlarten, Limits, Feature-Flags | M |
 | F-ADM-10 | CMS für Texte, FAQ, E-Mail-Vorlagen, AGB-Versionen (mehrsprachig) | S |
-| F-ADM-11 | Benutzer- und Rollenverwaltung (Admin, Support, Finance, Read-only/Verband) | M |
+| F-ADM-11 | Benutzer- und Rollenverwaltung (Admin, Support, Finance, Marketing für Kampagnen, Read-only/Partner) | M |
 | F-ADM-12 | Audit-Log aller schreibenden Aktionen, filterbar und exportierbar | M |
-| F-ADM-13 | Reports/Exporte (CSV/XLSX), z. B. Wertschöpfung je Bundesland/Region für Verbandskommunikation | S |
-| F-ADM-14 | Betrugsregeln: Limits je Karte/E-Mail/IP/Tag, Blocklisten, Review-Queue für verdächtige Bestellungen | M |
+| F-ADM-13 | Reports/Exporte (CSV/XLSX): Deckungsbeitrag je Hotel, Provisionsgruppe und Kampagne; aggregiertes Partnerreporting (z. B. Einlösungen bei ÖHV-Mitgliedern je Bundesland) | S |
+| F-ADM-14 | Betrugsregeln: Limits je Karte/E-Mail/IP/Tag, Blocklisten, Review-Queue für verdächtige Bestellungen; zusätzlich Erkennung von Rabatt-Missbrauch (viele rabattierte Käufe aus einer Quelle, Wegwerf-E-Mails) | M |
 
 ### 1.6 Benachrichtigungen
 
 | ID | Anforderung | Prio |
 |---|---|---|
 | F-NOT-01 | Transaktionsmails: Kaufbestätigung, Gutschein, Einlösung inkl. Restwert und Hotelbindung, Bindung aufgehoben, Ablauferinnerung, Übertragung, Tausch | M |
-| F-NOT-02 | Hotel: neue Abrechnung, Auszahlung erfolgt, Freischaltung | M |
+| F-NOT-02 | Hotel: neue Abrechnung, Auszahlung erfolgt, Freischaltung, Änderung der Provision (mit Vorlauf), Ablauf der Gruppenmitgliedschaft | M |
 | F-NOT-03 | Admin: neue Hotelanmeldung, Betrugsverdacht, fehlgeschlagene Webhooks/Auszahlungen | M |
 
 ## 2. Nicht-funktionale Anforderungen
@@ -130,6 +143,21 @@ Hotel A wird gekündigt → alle an Hotel A gebundenen Gutscheine sind wieder of
 **AK-4 Abrechnung:** Hotel mit 10 % Provision löst im Monat 1.000 € ein → Abrechnung: Brutto 1.000 €, Provision 100 €
 zzgl. USt auf die Provision gemäß Konstellation, Auszahlung entsprechend; Beleg-PDF vorhanden.
 
+**AK-7 Provisionsgruppen:** Standard 12 %, Gruppe „ÖHV-Mitglied" 8 %, Hotel B individuell 7 % bis 31.03.
+- ÖHV-Hotel A löst 500 € ein → Provision 40 €.
+- Hotel B (auch ÖHV-Mitglied) löst am 15.03. 500 € ein → 35 € (individuell vor Gruppe); am 15.04. → 40 € (Gruppe).
+- Die ÖHV-Mitgliedschaft von Hotel A endet am 10.05. → Einlösungen im Mai noch 8 %, ab 1.6. (nächste Periode) 12 %.
+- Eine Änderung der Gruppenprovision am 1.7. verändert bereits abgerechnete Einlösungen nicht.
+
+**AK-8 Käuferrabatt mit Staffel:** Kampagne „Firma XY": ab 100 € 5 %, ab 500 € 8 %, nur `@firma-xy.at`, max. 3 Bestellungen
+je Käufer:in. Bestellung 4 × 150 € = 600 € Gutscheinwert → Rabatt 48 €, bezahlt 552 €; es entstehen 4 Gutscheine zu je 150 €.
+Löst ein Hotel einen davon voll ein, erhält es 150 € abzüglich **seiner** Provision (Rabatt ohne Einfluss).
+Widerruf eines nicht eingelösten Gutscheins erstattet den anteilig bezahlten Betrag (138 €), nicht 150 €.
+Die 4. Bestellung derselben Person wird abgelehnt; eine Adresse `@gmail.com` erhält keinen Rabatt.
+
+**AK-9 Budget-Deckel:** Kampagne mit 1.000 € Rabattbudget: Die Bestellung, die das Budget überschreiten würde, erhält nur den
+Restbudget-Rabatt oder wird ohne Rabatt angeboten (konfigurierbar). Parallele Bestellungen überschreiten das Budget nie.
+
 **AK-5 Übertragung:** Nach Übertragung ist der alte Code ungültig (Prüfung im Hotel-Portal ergibt „übertragen/ungültig"),
 der neue Code hat denselben Restwert und dieselbe Hotelbindung, das Ledger zeigt TRANSFER_OUT und TRANSFER_IN.
 
@@ -143,3 +171,5 @@ der Ausführung noch aktiv sind und den vereinbarten Wert haben. Andernfalls wir
 - Keine eigene Buchungsmaschine (Zimmerbuchung erfolgt weiterhin direkt beim Hotel).
 - Nur Österreich und Deutschland, nur EUR (keine Schweiz, keine Fremdwährung).
 - Keine Aufteilung einer Einlösung auf mehrere Hotels.
+- Keine Kombination mehrerer Rabattcodes in einer Bestellung.
+- Rabatte gelten nur für Käufer:innen; Hotels erhalten nie weniger als Gutscheinwert minus Provision.

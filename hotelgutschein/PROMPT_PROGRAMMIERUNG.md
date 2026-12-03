@@ -9,7 +9,7 @@
 ## Master-Prompt
 
 ```text
-Du bist Senior-Software-Architekt und Full-Stack-Entwickler. Baue eine produktionsreife Web-Plattform für den
+Du bist Senior-Software-Architekt und Full-Stack-Entwickler. Baue „MeinHotel Gutschein", eine produktionsreife Web-Plattform für den
 Verkauf und die Einlösung von Hotel-Wertgutscheinen in Österreich und Deutschland (nur EUR). Lies zuerst KONZEPT.md und ANFORDERUNGEN.md in
 diesem Ordner vollständig. Sie sind die verbindliche Spezifikation. Wo sie offen sind, triff eine begründete
 Annahme und dokumentiere sie als ADR in docs/adr/.
@@ -27,7 +27,15 @@ KONTEXT
 - Teilnehmende Hotels werden von Admins freigeschaltet, lösen Gutscheine im Hotel-Portal ein und erhalten
   periodisch den eingelösten Betrag abzüglich Provision ausbezahlt.
 - Kunden haben ein Konto mit ihren Gutscheinen, können sie übertragen und (später) wertgleich tauschen.
-- Admin-Backoffice für Einstellungen, Hotels, Gutscheine, Themen, Provisionen, Abrechnungen, Reports, Audit.
+- Betreiber ist eine eigenständige Gesellschaft (nicht die ÖHV). ÖHV-Mitglieder erhalten als Partnerhotels eine
+  geringere Provision.
+- Provision: Standard, Provisionsgruppen (z. B. „ÖHV-Mitglied") und hotelindividuelle Konditionen, jeweils mit
+  Gültigkeit, optional Fixgebühr und Staffel. Vorrang Hotel > Gruppe > Standard, maßgeblich ist der Einlösetag.
+- Käuferrabatte: Bestimmte Käufergruppen kaufen über Rabattcode oder Rabatt-Link günstiger. Die Kampagnen sind
+  individuell gestaffelt (nach Bestellwert oder Menge), mit Limits, Budget, Zugangsregeln und Co-Finanzierung.
+  Der Gutscheinwert bleibt voll, nur der Kaufpreis sinkt. Der Rabatt hat keinen Einfluss auf die Hotel-Auszahlung.
+- Admin-Backoffice für Einstellungen, Hotels, Gutscheine, Themen, Provisionen, Rabattkampagnen, Abrechnungen,
+  Reports, Audit.
 
 TECH-STACK (verbindlich, außer du begründest eine Abweichung in einem ADR)
 - Monorepo mit pnpm + Turborepo, TypeScript strict überall.
@@ -65,6 +73,11 @@ NICHT VERHANDELBARE REGELN
 9. Manuelle Korrekturbuchungen brauchen das 4-Augen-Prinzip (Antrag + Freigabe durch zweiten Admin).
 10. Länderspezifika AT/DE (Gültigkeit je Käuferland, Steuersätze, Sprache, Zahlarten, Buchhaltungsexport BMD/DATEV)
     sind Konfiguration, kein Code. Die Hotelbindung ist per Einstellung abschaltbar.
+13. Jede Einlösung speichert die angewandte Provisionsregel (id + Version) und den Betrag. Spätere
+    Konditionsänderungen verändern nie bereits gebuchte oder abgerechnete Provisionen.
+14. Jede Bestellung speichert Gutscheinwert, Rabatt und bezahlten Betrag je Position. Der Rabatt wird über die
+    Positionen verteilt (Rest-Cent auf die letzte Position), damit Teil-Widerrufe exakt erstattet werden.
+    Rabattlimits und Budget-Deckel werden transaktional geprüft (keine Überschreitung durch parallele Bestellungen).
 11. Keine Secrets im Repo. .env.example pflegen.
 12. Jede Domänenregel hat Unit-Tests. Kauf, Einlösung, Abrechnung haben E2E-Tests (Playwright).
     Nebenläufigkeit der Einlösung hat einen Integrationstest gegen echtes PostgreSQL.
@@ -74,7 +87,8 @@ ARBEITSWEISE
   OpenAPI-Spezifikation, eine kurze CHANGELOG-Notiz und offene Punkte.
 - Halte die Domäne (packages/domain) frei von Infrastruktur. Adapter für PSP, E-Mail, Storage, Wallet und Auszahlung
   hinter Interfaces (Ports & Adapters).
-- Seed-Skript mit Demo-Daten: 10 fiktive Hotels in AT, 5 in DE, 3 Themen, 50 Gutscheine in verschiedenen Zuständen
+- Seed-Skript mit Demo-Daten: 10 fiktive Hotels in AT (davon 6 in der Gruppe „ÖHV-Mitglied", 1 mit individueller
+  Kondition), 5 in DE, 3 Rabattkampagnen (offen, Domain-beschränkt, Einzelcodes), 3 Themen, 50 Gutscheine in verschiedenen Zuständen
   (offen, gebunden, eingelöst, abgelaufen, gesperrt).
 - Bei Unklarheiten: Annahme treffen, im ADR dokumentieren, weitermachen. Nicht stehen bleiben.
 ```
@@ -93,7 +107,12 @@ Implementiere packages/domain mit:
 - Voucher-Zustandsmaschine (ACTIVE, BLOCKED, REDEEMED, EXPIRED, REFUNDED, TRANSFERRED) mit erlaubten Übergängen,
 - Hotelbindung als eigene Domänenregel: bind (bei Ersteinlösung), release (Storno der einzigen Einlösung,
   Hotel gekündigt/pausiert > Frist, Admin), Protokoll als VoucherBindingEvent; Rückerstattung nur, wenn nie eingelöst,
-- Provisionsberechnung (Prozent + Fix, Gültigkeit, Vorrang Hotel > Thema > global, Rundung kaufmännisch auf Cent),
+- Provisionsauflösung (resolveCommission(hotel, date)): Standard, Gruppen, hotelindividuell, Gültigkeiten,
+  Vorrang Hotel > Gruppe > Standard, bei mehreren Gruppen günstigste bzw. Priorität, Staffel nach Jahreseinlösung,
+  Fixgebühr; Ergebnis inkl. Begründung (welche Regel, welche Version). Rundung kaufmännisch auf Cent,
+- Rabattberechnung (priceOrder(items, campaign, buyer)): Prozent/Fix, Staffel nach Bestellwert oder Menge,
+  max. Rabatt je Bestellung, Verteilung auf Positionen, Prüfung von Zeitraum, Themen, Betragsgrenzen, Zugangsregel,
+  Limits und Budget (Budget-/Limitprüfung über ein Port-Interface, damit sie transaktional implementiert werden kann),
 - Abrechnungsberechnung je Hotel und Periode.
 Erstelle das Datenbankschema laut KONZEPT.md Abschnitt 7 inkl. Constraints und Indizes.
 Ziel: ≥ 90 % Testabdeckung in packages/domain, Property-based Tests für Ledger-Invarianten (fast-check).
@@ -108,7 +127,12 @@ Phase 2: Implementiere den Shop (apps/web) und die API für Katalog, Warenkorb, 
 - Nach Zahlung: Gutschein(e) ausstellen, Ledger ISSUE buchen, Job zur PDF-Erzeugung (A4/A5, QR, Design, Widmung) und
   E-Mail-Versand (Kaufbestätigung, Beleg, Gutschein) anstoßen.
 - Online-Ansicht des Gutscheins über signierten Link.
-- Akzeptanzkriterium AK-1 aus ANFORDERUNGEN.md als E2E-Test.
+- Rabattcode im Checkout und Rabatt-Links (/r/<slug>, Code bleibt bis Kaufabschluss gesetzt), Anzeige
+  Gutscheinwert, Rabatt, Staffel-Hinweis und Zahlbetrag; Zugangsprüfung (E-Mail-Domain mit Bestätigungsmail,
+  E-Mail-Liste, Einzelcode); Budget und Limits in derselben Transaktion wie die Bestellanlage reservieren und bei
+  Zahlungsabbruch freigeben.
+- Refund/Widerruf erstattet den anteilig bezahlten Betrag je Gutschein.
+- Akzeptanzkriterien AK-1, AK-8 und AK-9 aus ANFORDERUNGEN.md als Tests (AK-9 mit parallelen Bestellungen).
 ```
 
 ### Phase 3 – Hotel-Portal und Einlösung
@@ -144,8 +168,15 @@ Wallet-Adapter hinter Interfaces, im Dev-Modus mit Fake-Implementierung.
 
 ```text
 Phase 5: Implementiere das Backoffice (apps/admin):
-- Dashboard-KPIs (verkauft, eingelöst, offener Float davon offen/gebunden, Breakage, nach Land, Bundesland, Thema, Zeitraum).
-- Hotels (Queue, Freischaltung inkl. VIES-Prüfung, Provisionsmodell, Pausieren/Kündigen), Gutscheine (Suche, Ledger,
+- Dashboard-KPIs (verkauft zu Gutscheinwert und bezahlt, Rabattsumme, eingelöst, Provisionsertrag, Deckungsbeitrag,
+  offener Float davon offen/gebunden, Breakage, nach Land, Bundesland, Thema, Provisionsgruppe, Kampagne, Zeitraum).
+- Provisionen: Standard, Gruppen (z. B. „ÖHV-Mitglied") mit Mitgliederverwaltung (Mitgliedsnummer, Nachweis,
+  geprüft am, gültig bis, jährliche Prüf-Erinnerung, CSV-Abgleich als Vorschlag), hotelindividuelle Konditionen,
+  Versionierung, Simulation „Provision für Hotel X am Datum Y", Benachrichtigung der Hotels bei Änderungen.
+  Im Hotel-Portal Anzeige der gültigen Provision und ihrer Herkunft. AK-7 als Test.
+- Rabattkampagnen: CRUD, Codes/Links/Einzelcodes (CSV), Co-Branding-Landingpage, Margenvorschau mit Warnung bei
+  negativem Deckungsbeitrag (Freigabe nur mit Begründung), Auswertung, Co-Finanzierungsabrechnung.
+- Hotels (Queue, Freischaltung inkl. VIES-Prüfung, Gruppenzuordnung, Pausieren/Kündigen), Gutscheine (Suche, Ledger,
   Sperren, Verlängern, Bindung lösen, Korrektur mit 4-Augen-Prinzip), Bestellungen (Refund, Chargeback), Einstellungen, Benutzer/Rollen, Audit-Log.
 - Abrechnungslauf: Vorschau → Freigabe → Belege (Abrechnung + Provisionsrechnung als PDF) → Export SEPA pain.001,
   CSV, BMD (AT) und DATEV (DE). Provisionsrechnung mit korrekter USt bzw. Reverse-Charge-Vermerk bei grenzüberschreitender
