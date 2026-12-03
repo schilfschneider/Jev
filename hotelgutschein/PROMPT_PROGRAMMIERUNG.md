@@ -27,8 +27,17 @@ KONTEXT
 - Teilnehmende Hotels werden von Admins freigeschaltet, lösen Gutscheine im Hotel-Portal ein und erhalten
   periodisch den eingelösten Betrag abzüglich Provision ausbezahlt.
 - Kunden haben ein Konto mit ihren Gutscheinen, können sie übertragen und (später) wertgleich tauschen.
-- Betreiber ist eine eigenständige Gesellschaft (nicht die ÖHV). ÖHV-Mitglieder erhalten als Partnerhotels eine
-  geringere Provision.
+- Betreiberin und Ausstellerin der Gutscheine ist eine eigenständige österreichische GmbH (nicht die ÖHV).
+  Hotels sind Akzeptanzpartner: Sie lösen ein und erhalten von der GmbH den Betrag abzüglich Provision.
+- Provision: Standard 11 %, ÖHV-Mitglieder 9 % (als Seed-Daten und Default-Konfiguration).
+- Regulatorisch ein begrenztes Netz: Kontingent aktiver Partnerhotels je Land (Default AT 500, Warteliste),
+  Einlösung nur für Hotelleistungen (Bestätigung je Einlösung), Überwachung des 12-Monats-Volumens gegen 1 Mio. EUR.
+- Hotel-Teilnahme: Bewerbung offen für alle → Vorabprüfung (Checkliste) → Partnervereinbarung (digital signiert,
+  versioniert) → Freischaltung. Kündigung durch beide Seiten mit Stichtag; danach werden gebundene Restwerte
+  freigegeben.
+- Einlösung vor Ort (QR/Code + PIN) ODER bei Buchung (Code + PIN per Telefon/E-Mail/Einlöse-Link, Buchungsnummer +
+  Anreisedatum). Bei Buchungsstorno bucht das Hotel ganz oder teilweise auf den Gutschein zurück; bereits
+  abgerechnete Beträge werden in der nächsten Abrechnung verrechnet.
 - Provision: Standard, Provisionsgruppen (z. B. „ÖHV-Mitglied") und hotelindividuelle Konditionen, jeweils mit
   Gültigkeit, optional Fixgebühr und Staffel. Vorrang Hotel > Gruppe > Standard, maßgeblich ist der Einlösetag.
 - Käuferrabatte: Bestimmte Käufergruppen kaufen über Rabattcode oder Rabatt-Link günstiger. Die Kampagnen sind
@@ -105,6 +114,8 @@ Implementiere packages/domain mit:
 - Money (Minor Units, Währung, sichere Arithmetik), VoucherCode-Generator, Ledger (Buchungstypen ISSUE, REDEEM,
   REDEEM_REVERSAL, HOLD, HOLD_RELEASE, HOLD_CAPTURE, REFUND, EXPIRE, TRANSFER_OUT, TRANSFER_IN, ADJUSTMENT),
 - Voucher-Zustandsmaschine (ACTIVE, BLOCKED, REDEEMED, EXPIRED, REFUNDED, TRANSFERRED) mit erlaubten Übergängen,
+- Rückbuchung (REDEEM_REVERSAL) auch nach Abrechnung: erzeugt einen Verrechnungsposten (Betrag und anteilige
+  Provision) für die nächste Settlement-Periode; Auszahlung kann negativ werden → Vortrag auf Folgeperiode,
 - Hotelbindung als eigene Domänenregel: bind (bei Ersteinlösung), release (Storno der einzigen Einlösung,
   Hotel gekündigt/pausiert > Frist, Admin), Protokoll als VoucherBindingEvent; Rückerstattung nur, wenn nie eingelöst,
 - Provisionsauflösung (resolveCommission(hotel, date)): Standard, Gruppen, hotelindividuell, Gültigkeiten,
@@ -149,7 +160,10 @@ PAUSIERT → GEKÜNDIGT) und das Hotel-Portal (apps/hotel).
 - Job: bei Hotelkündigung sofort, bei Hotelpause nach Ablauf der Frist alle gebundenen Gutscheine freigeben und
   Inhaber:innen informieren.
 - Hotelsuche im Shop („Wo einlösen?": Karte, Filter Land, Bundesland, Sterne, Themen).
-- AK-2, AK-3 und AK-3b als Tests (AK-3 als Integrationstest mit parallelen Transaktionen).
+- Zwei Einlösewege: vor Ort und bei Buchung (Buchungsnummer + Anreisedatum, optionaler Einlöse-Link des Hotels),
+  Rückbuchung bei Buchungsstorno (ganz/teilweise) bis Anreisedatum durch das Hotel.
+- Bewerbung, Vorabprüfung, Partnervereinbarung, Kontingent mit Warteliste, Kündigung mit Stichtag und Folgen.
+- AK-2, AK-3, AK-3b, AK-10 und AK-11 als Tests (AK-3 als Integrationstest mit parallelen Transaktionen).
 ```
 
 ### Phase 4 – Kundenkonto und Wallet

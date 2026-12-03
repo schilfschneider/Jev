@@ -1,6 +1,6 @@
 # Anforderungskatalog – MeinHotel Gutschein (Österreich & Deutschland)
 
-> Stand: 3. Dezember 2026 · Version 0.3 (eigene Gesellschaft und Marke, Provisionsgruppen, Käuferrabatte)
+> Stand: 3. Dezember 2026 · Version 0.4 (Plattform als Ausstellerin, begrenztes Netz mit Kontingent, Provision 11 % / ÖHV 9 %, Einlösung vor Ort oder bei Buchung)
 > Priorität: **M** = Muss (MVP), **S** = Soll (Phase 2), **K** = Kann (Phase 3)
 > Bezug: [KONZEPT.md](./KONZEPT.md)
 
@@ -59,12 +59,15 @@
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| F-HOT-01 | Selbstregistrierung mit Land (AT/DE), optional ÖHV-Mitgliedsnummer bzw. Zugehörigkeit zu einer Partnergruppe, Stammdaten, UID/USt-IdNr. (VIES-Prüfung), Firmenbuch/Handelsregister, IBAN, Bildern, Beschreibung, Tags, AGB-Zustimmung (Partnervertrag, versioniert) | M |
+| F-HOT-01 | Bewerbung (offen für alle Hotels) mit Land (AT/DE), optional ÖHV-Mitgliedsnummer bzw. Zugehörigkeit zu einer Partnergruppe, Stammdaten, UID/USt-IdNr. (VIES-Prüfung), Firmenbuch/Handelsregister, IBAN, Bildern, Beschreibung, Tags, AGB-Zustimmung (Partnervertrag, versioniert) | M |
 | F-HOT-02 | Mehrere Benutzer je Hotel mit Rollen (Owner, Rezeption, Buchhaltung); 2FA Pflicht für Owner/Buchhaltung | M |
 | F-HOT-03 | Gutschein prüfen per QR-Scan (Kamera im Browser) oder Code-Eingabe → Restwert, Gültigkeit, Status, Bindung; **ohne** Käuferdaten. Ist der Gutschein an ein anderes Hotel gebunden: Anzeige „nur in Hotel Y einlösbar", Einlösung gesperrt | M |
-| F-HOT-04 | Einlösen (voll oder Teilbetrag) nach PIN-Eingabe, Pflichtfeld Buchungs-/Rechnungsnummer; bei offenem Gutschein Bestätigungsdialog „Gutschein wird an Ihr Hotel gebunden" | M |
+| F-HOT-04a | **Einlösung bei Buchung:** Hotel löst mit Code + PIN ein, die der Gast telefonisch, per E-Mail oder über einen Einlöse-Link des Hotels übermittelt; Pflichtfelder Buchungsnummer und Anreisedatum; Kennzeichnung als Buchungseinlösung | M |
+| F-HOT-04b | **Rückbuchung bei Buchungsstorno:** ganz oder teilweise (gemäß Stornobedingungen des Hotels) bis zum Anreisedatum durch das Hotel, danach durch den Admin; bereits abgerechnete Beträge werden in der nächsten Abrechnung verrechnet (inkl. anteiliger Provision) | M |
+| F-HOT-04c | Bei jeder Einlösung bestätigt das Hotel, dass der Betrag für Leistungen des Hotelbetriebs verwendet wird (keine Barauszahlung, keine Fremdleistungen) | M |
+| F-HOT-04 | **Einlösung vor Ort:** voll oder Teilbetrag nach PIN-Eingabe, Pflichtfeld Buchungs-/Rechnungsnummer; bei offenem Gutschein Bestätigungsdialog „Gutschein wird an Ihr Hotel gebunden" | M |
 | F-HOT-05 | Storno einer Einlösung innerhalb eines konfigurierbaren Zeitfensters (Default 24 h) | M |
-| F-HOT-06 | Reservierung (Hold) eines Betrags bei Buchung; Capture oder Release; automatische Freigabe nach Ablauf | S |
+| F-HOT-06 | Reservierung (Hold) eines Betrags ohne sofortige Einlösung; Capture oder Release; automatische Freigabe nach Ablauf (für PMS-Anbindung) | K |
 | F-HOT-07 | Übersicht Einlösungen, Abrechnungen, Belege (PDF), Export CSV | M |
 | F-HOT-11 | Anzeige der aktuell gültigen Provision mit Herkunft (Standard, Gruppe „ÖHV-Mitglied", individuell), Gültigkeit und angekündigten Änderungen | M |
 | F-HOT-08 | Teilnahme pausieren (z. B. Saisonschließung); Hinweis, dass gebundene Restwerte nach Ablauf der Freigabefrist für alle Hotels freigegeben werden | M |
@@ -76,7 +79,10 @@
 | ID | Anforderung | Prio |
 |---|---|---|
 | F-ADM-01 | Dashboard mit KPIs (verkauft, eingelöst, offener Float, davon offen/gebunden, Breakage, nach Land, Bundesland, Thema, Zeitraum) | M |
-| F-ADM-02 | Hotel-Onboarding-Queue: prüfen, Rückfrage, freischalten, ablehnen, pausieren, kündigen (mit Statusverlauf) | M |
+| F-ADM-02 | Hotel-Onboarding: Bewerbungs-Queue, **Vorabprüfung mit Checkliste**, Rückfrage, Warteliste, Partnervereinbarung versenden und digital signieren lassen (versioniert), freischalten, ablehnen, pausieren, kündigen (durch MeinHotel oder Hotel, mit Kündigungsfrist und Stichtag); Statusverlauf | M |
+| F-ADM-02a | **Kontingent** aktiver Partnerhotels je Land (Standard AT 500); Anzeige belegt/frei; bei Erreichen automatisch Warteliste | M |
+| F-ADM-02b | **Kündigungsfolgen** automatisch: am Stichtag Status GEKÜNDIGT, keine neuen Einlösungen, gebundene Restwerte freigeben, Inhaber:innen informieren, Schlussabrechnung | M |
+| F-ADM-02c | **Schwellenüberwachung begrenztes Netz:** Zahlungsvolumen der letzten 12 Monate je Land; Warnung bei 75 % und 90 % von 1 Mio. EUR | M |
 | F-ADM-03 | Provision: Standard-Provision, **Provisionsgruppen** (z. B. „ÖHV-Mitglied") und **hotelindividuelle Konditionen**; jeweils Prozent, optional Fixgebühr je Einlösung und Staffel nach Jahreseinlösung; Gültigkeit von/bis; versioniert | M |
 | F-ADM-03a | Vorrangregel: Hotel-individuell > Gruppe > Standard; bei mehreren Gruppen die günstigste (konfigurierbar: Priorität). Maßgeblich ist die am Einlösetag gültige Kondition; jede Einlösung speichert die angewandte Regel-Version | M |
 | F-ADM-03b | Gruppenmitgliedschaft verwalten: Zuordnung, Mitgliedsnummer, Nachweis, geprüft am/von, gültig bis; Erinnerung zur jährlichen Prüfung; bei Ablauf Rückfall auf Standard ab nächster Abrechnungsperiode mit Vorankündigung an das Hotel | M |
@@ -140,20 +146,28 @@ Einlösung erfolgreich, der Gutschein ist an dieses Hotel gebunden, die andere s
 **AK-3b Bindung lösen:** Hotel A storniert die einzige Einlösung im Storno-Fenster → Gutschein wieder offen, Restwert 150 €.
 Hotel A wird gekündigt → alle an Hotel A gebundenen Gutscheine sind wieder offen, Inhaber:innen erhalten eine E-Mail.
 
-**AK-4 Abrechnung:** Hotel mit 10 % Provision löst im Monat 1.000 € ein → Abrechnung: Brutto 1.000 €, Provision 100 €
+**AK-4 Abrechnung:** Hotel mit 11 % Provision löst im Monat 1.000 € ein → Abrechnung: Brutto 1.000 €, Provision 110 €
 zzgl. USt auf die Provision gemäß Konstellation, Auszahlung entsprechend; Beleg-PDF vorhanden.
 
-**AK-7 Provisionsgruppen:** Standard 12 %, Gruppe „ÖHV-Mitglied" 8 %, Hotel B individuell 7 % bis 31.03.
-- ÖHV-Hotel A löst 500 € ein → Provision 40 €.
-- Hotel B (auch ÖHV-Mitglied) löst am 15.03. 500 € ein → 35 € (individuell vor Gruppe); am 15.04. → 40 € (Gruppe).
-- Die ÖHV-Mitgliedschaft von Hotel A endet am 10.05. → Einlösungen im Mai noch 8 %, ab 1.6. (nächste Periode) 12 %.
+**AK-7 Provisionsgruppen:** Standard 11 %, Gruppe „ÖHV-Mitglied" 9 %, Hotel B individuell 8 % bis 31.03.
+- ÖHV-Hotel A löst 500 € ein → Provision 45 €; Nicht-Mitglied C löst 500 € ein → 55 €.
+- Hotel B (auch ÖHV-Mitglied) löst am 15.03. 500 € ein → 40 € (individuell vor Gruppe); am 15.04. → 45 € (Gruppe).
+- Die ÖHV-Mitgliedschaft von Hotel A endet am 10.05. → Einlösungen im Mai noch 9 %, ab 1.6. (nächste Periode) 11 %.
 - Eine Änderung der Gruppenprovision am 1.7. verändert bereits abgerechnete Einlösungen nicht.
 
-**AK-8 Käuferrabatt mit Staffel:** Kampagne „Firma XY": ab 100 € 5 %, ab 500 € 8 %, nur `@firma-xy.at`, max. 3 Bestellungen
-je Käufer:in. Bestellung 4 × 150 € = 600 € Gutscheinwert → Rabatt 48 €, bezahlt 552 €; es entstehen 4 Gutscheine zu je 150 €.
+**AK-8 Käuferrabatt mit Staffel:** Kampagne „Firma XY": ab 100 € 3 %, ab 500 € 5 %, nur `@firma-xy.at`, max. 3 Bestellungen
+je Käufer:in. Bestellung 4 × 150 € = 600 € Gutscheinwert → Rabatt 30 €, bezahlt 570 €; es entstehen 4 Gutscheine zu je 150 €.
 Löst ein Hotel einen davon voll ein, erhält es 150 € abzüglich **seiner** Provision (Rabatt ohne Einfluss).
-Widerruf eines nicht eingelösten Gutscheins erstattet den anteilig bezahlten Betrag (138 €), nicht 150 €.
+Widerruf eines nicht eingelösten Gutscheins erstattet den anteilig bezahlten Betrag (142,50 €), nicht 150 €.
 Die 4. Bestellung derselben Person wird abgelehnt; eine Adresse `@gmail.com` erhält keinen Rabatt.
+
+**AK-10 Buchungseinlösung und Storno:** Hotel A löst am 05.03. bei Buchung 300 € eines offenen 300-€-Gutscheins ein
+(Anreise 20.05.) → Gutschein an Hotel A gebunden, Restwert 0. Die Märzabrechnung zahlt 300 € − 11 % aus. Der Gast
+storniert am 10.04., laut Stornobedingungen behält das Hotel 20 % → Rückbuchung 240 € auf den Gutschein (weiter an
+Hotel A gebunden), in der Aprilabrechnung werden 240 € − 11 % (= 213,60 €) von der Auszahlung abgezogen.
+
+**AK-11 Kontingent:** Kontingent AT = 500, 500 Hotels aktiv → eine neue Bewerbung landet auf der Warteliste. Kündigt
+ein Hotel, wird ein Platz frei und der Admin erhält eine Benachrichtigung zur Warteliste.
 
 **AK-9 Budget-Deckel:** Kampagne mit 1.000 € Rabattbudget: Die Bestellung, die das Budget überschreiten würde, erhält nur den
 Restbudget-Rabatt oder wird ohne Rabatt angeboten (konfigurierbar). Parallele Bestellungen überschreiten das Budget nie.

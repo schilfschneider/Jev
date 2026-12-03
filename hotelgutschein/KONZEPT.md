@@ -1,14 +1,16 @@
 # MeinHotel Gutschein – Hotelgutschein-Plattform Österreich & Deutschland – Grundkonzept
 
-> Marke (vorläufig): **„MeinHotel Gutschein"** · Betreiber: eigenständige, neu zu gründende Gesellschaft (unabhängig von der ÖHV)
-> Stand: 3. Dezember 2026 · Version 0.3 (AT + DE, Einlösung in einem Hotel, Provisionsgruppen, Käuferrabatte)
+> Marke (vorläufig): **„MeinHotel Gutschein"** · Betreiber: neu zu gründende **GmbH mit Sitz in Österreich**, zwei private Gesellschafter (unabhängig von der ÖHV)
+> Stand: 3. Dezember 2026 · Version 0.4 (Grundsatzentscheidungen eingearbeitet: Plattform als Ausstellerin, begrenztes Netz, Provision 11 % / ÖHV 9 %, Einlösung vor Ort oder bei Buchung)
 > Zielgruppe: Gründer:innen und Investoren, Partnerhotels (inkl. ÖHV-Mitglieder: Geschäftsführung, Eigentümer, Führungskräfte), Projektteam, Stakeholder aus Politik und Verbänden
 
 ---
 
 ## 1. Executive Summary
 
-**MeinHotel Gutschein** ist eine Online-Plattform (Web, später App) einer **eigenständigen Betreibergesellschaft**.
+**MeinHotel Gutschein** ist eine Online-Plattform (Web, später App) einer **eigenständigen österreichischen GmbH**.
+Die GmbH ist **Ausstellerin der Gutscheine**; die Hotels akzeptieren sie als Partner und erhalten von der Plattform
+den eingelösten Betrag abzüglich Provision.
 Sie verkauft **Hotel-Wertgutscheine in Euro** für teilnehmende Hotels in **Österreich und Deutschland**.
 **ÖHV-Mitglieder** erhalten als Partnerhotels Vorteile, vor allem eine **geringere Provision**.
 
@@ -21,8 +23,12 @@ und der Gutschein wird in diesem einen Hotel eingelöst.*
 - Bis zur ersten Einlösung ist der Gutschein bei **allen teilnehmenden Hotels in AT und DE** gültig.
 - Mit der **ersten Einlösung wird der Gutschein an dieses Hotel gebunden**. Gibt der Gast weniger aus, bleibt der
   **Restwert** auf dem Gutschein und kann beim nächsten Besuch **im selben Hotel** eingelöst werden.
-- Das Hotel erhält den eingelösten Betrag **abzüglich Provision** periodisch überwiesen. Die Provision ist **je Gruppe
-  (z. B. ÖHV-Mitglieder) oder je Hotel individuell** festlegbar.
+- Eingelöst wird **vor Ort im Hotel** oder **bereits bei der Buchung** (Gutschein als Anzahlung/Vorauszahlung).
+- Das Hotel erhält den eingelösten Betrag **abzüglich Provision** periodisch überwiesen: **Standard 11 %,
+  ÖHV-Mitglieder 9 %**. Weitere Gruppen und hotelindividuelle Konditionen sind möglich.
+- Die Teilnahme steht **allen Hotels offen**. Aufgenommen wird nach **Vorabprüfung** durch eine
+  **Partnervereinbarung**, die beide Seiten kündigen können. Für das begrenzte Netz ist die Zahl der Partnerhotels
+  gedeckelt (Planwert **max. 500 in Österreich**).
 - **Bestimmte Käufergruppen** (z. B. Firmen, Vereine, Partner) kaufen Gutscheine über einen **Rabattcode oder -link
   günstiger**. Der Rabatt ist je Kampagne individuell gestaffelt, der Gutscheinwert bleibt voll.
 - Die Administration schaltet Hotels frei, steuert alle Einstellungen, erstellt Themengutscheine und hat
@@ -80,9 +86,25 @@ für DE Abschnitt 3.17 UStAE bzw. § 3 Abs. 13–15 UStG.
 - Die **Provision** der Plattform ist eine eigene, steuerpflichtige Dienstleistung an das Hotel. Wenn ein
   österreichischer Betreiber ein deutsches Hotel abrechnet, ist das eine grenzüberschreitende B2B-Leistung
   (Reverse Charge).
-- Die Vermittlerkonstellation (wer ist Aussteller des Gutscheins?) muss die Steuerberatung festlegen. Je nach
-  Vertragsgestaltung kann beim Vermittler Umsatzsteuer anfallen
-  ([iww.de](https://www.iww.de/astw/umsatzsteuer/gestaltung-umsatzsteuer-bei-vermittlung-von-mehrzweckgutscheinen-f174470)).
+**Entschieden: Die Plattform (GmbH) ist Ausstellerin.** Daraus folgt:
+
+- Der **Verkauf** des Mehrzweckgutscheins durch die GmbH ist noch kein steuerbarer Umsatz. Die Umsatzsteuer entsteht
+  beim **Hotel**, wenn es seine Leistung gegen den Gutschein erbringt.
+- Die GmbH zahlt dem Hotel den eingelösten Betrag abzüglich Provision. Die **Provision** stellt sie dem Hotel als
+  eigene Leistung in Rechnung: an AT-Hotels mit österreichischer USt, an DE-Hotels als B2B-Leistung mit Reverse Charge.
+- **Käuferrabatte:** Für Mehrzweckgutscheine richtet sich die Bemessungsgrundlage nach der **für den Gutschein
+  gezahlten Gegenleistung** (Art. 73a MwSt-Systemrichtlinie, eingefügt durch RL 2016/1065). Wird ein Gutschein
+  rabattiert verkauft, muss die Steuerberatung festlegen, ob und wie das Hotel davon erfährt (z. B. Angabe des
+  bezahlten Werts im Abrechnungsbeleg). Das System speichert den bezahlten Betrag je Gutschein bereits.
+  Vertiefend zur Vermittlung von Mehrzweckgutscheinen:
+  [iww.de](https://www.iww.de/astw/umsatzsteuer/gestaltung-umsatzsteuer-bei-vermittlung-von-mehrzweckgutscheinen-f174470).
+- **Bilanz:** Verkaufte, nicht eingelöste Gutscheine sind eine **Verbindlichkeit der GmbH** gegenüber den
+  Gutscheininhaber:innen. Nach der Einlösung schuldet die GmbH dem Hotel die Auszahlung.
+- **Breakage** (nie eingelöste Werte) fällt der GmbH zu, frühestens nach Verjährung (AT bis zu 30 Jahre, DE 3 Jahre ab
+  Jahresende). Für die Planung ist sie daher kein verlässlicher Ertrag.
+- **Insolvenzschutz:** Weil die GmbH die Kundengelder hält, empfiehlt sich ein **getrenntes Gutscheinkonto** (bzw.
+  Treuhandkonto), selbst wenn es beim begrenzten Netz nicht vorgeschrieben ist. Das schafft Vertrauen bei Hotels und
+  Käufer:innen.
 
 ### 2.3 Zahlungsdiensterecht: der kritische Punkt
 
@@ -96,14 +118,35 @@ Quellen: [FMA – vom ZaDiG 2018 ausgenommene Dienste](https://www.fma.gv.at/en/
 [CMS zur BaFin-Praxis](https://cms.law/en/deu/legal-updates/psd-2-will-electronic-vouchers-loyalty-schemes-fuel-and-store-cards-require-a-licence-under-the-german-payment-services-act-in-future),
 [Bird & Bird zur BaFin-Verwaltungspraxis](https://www.twobirds.com/en/insights/2022/germany/bafin-announces-change-in-administrative-practice).
 
-**Empfehlung:** Vor dem Projektstart ein Rechtsgutachten für AT und DE einholen. Mögliche Wege:
+**Entschieden: Die Plattform wird als begrenztes Netz aufgebaut.** Begründung der Gesellschafter: Es werden nur
+Hotelleistungen angeboten, und die Zahl der Partnerhotels ist begrenzt (Planwert max. 500 in Österreich, bei einem
+Gesamtmarkt von über 5.000 Hotelbetrieben. Diese Gesamtzahl ist eine Projektannahme und mit Statistik Austria bzw. den
+WKO-Tabellen [„Hotels nach Kategorien"](https://www.wko.at/tourismus-freizeitwirtschaft/hotellerie/hotels-nach-kategorien-2025)
+abzugleichen).
 
-1. **Begrenztes Netz:** Nur Beherbergungs- und Hotelleistungen, Hotels vertraglich an eine Partnerorganisation
-   gebunden (Partnervertrag mit der Betreibergesellschaft), Anzeige an FMA und BaFin.
-2. **Kooperation mit einem lizenzierten E-Geld- oder Zahlungsinstitut** (White-Label). Das ist regulatorisch am
-   sichersten, verursacht aber laufende Kosten.
+**Wichtig für das Rechtsgutachten:** Die EBA-Leitlinien (EBA/GL/2022/02, gültig seit 1. 6. 2022) unterscheiden
+zwei Varianten der Ausnahme: ein **begrenztes Netz von Dienstleistern** (Leitlinie 2) und eine **sehr begrenzte
+Auswahl an Waren oder Dienstleistungen** (Leitlinie 4, verlangt einen „funktionalen Zusammenhang" der Leistungen).
+**Die Kombination mehrerer Ausnahmen für ein Zahlungsinstrument ist nicht zulässig**
+([EBA](https://www.eba.europa.eu/eba-publishes-final-guidelines-limited-network-exclusion-under-payment-services-directive),
+[CMS](https://cms.law/en/int/regulatory-news/eba-guidelines-on-the-limited-network-exclusion-under-psd2),
+[DLA Piper](https://www.dlapiper.com/en/insights/publications/2022/04/eba-publishes-final-guidelines-on-the-limited-network-exclusion)).
+Das Gutachten muss daher festlegen, **auf welche Variante** sich MeinHotel Gutschein stützt: „nur Hotelleistungen"
+spricht für Variante „begrenzte Auswahl", „max. 500 Hotels mit Partnervertrag" für Variante „begrenztes Netz".
+Die BaFin verlangt bei der Prüfung neben qualitativen auch **quantitative Angaben** zum Geschäftsmodell.
 
-Die Architektur bleibt so **modular**, dass ein lizenzierter Partner Gutschein-Ledger und Treuhandkonto übernehmen kann.
+**Was das System dafür technisch sicherstellt** (unabhängig von der gewählten Variante):
+
+1. **Kontingent:** Höchstzahl aktiver Partnerhotels je Land, im Admin konfigurierbar (Standard AT 500). Bei
+   Erreichen werden neue Bewerbungen auf eine Warteliste gesetzt.
+2. **Leistungsumfang:** Die Partnervereinbarung erlaubt die Einlösung nur für **Leistungen des Hotelbetriebs**
+   (Übernachtung, Verpflegung, Wellness/Spa, sonstige Hotelleistungen), **keine Barauszahlung**, keine Fremdleistungen.
+   Das Hotel bestätigt dies bei jeder Einlösung mit der Buchungs- bzw. Rechnungsnummer.
+3. **Direktes Vertragsverhältnis:** Jedes Hotel hat einen Partnervertrag mit der GmbH als Ausstellerin.
+4. **Schwellenüberwachung:** Das Dashboard zeigt das Zahlungsvolumen der letzten 12 Monate je Land und warnt
+   rechtzeitig vor **1 Mio. EUR** (Anzeigepflicht bei FMA bzw. BaFin).
+5. **Rückfallebene:** Die Architektur bleibt modular, damit bei einer negativen Einschätzung der Aufsicht ein
+   lizenziertes E-Geld- oder Zahlungsinstitut Ledger und Kundengelder übernehmen kann, ohne die Plattform neu zu bauen.
 
 ### 2.4 Weitere Rahmenbedingungen
 
@@ -187,16 +230,30 @@ Betrag wählen (Preset oder frei) bzw. Themengutschein
 ```
 Inhaber:in sucht Hotel auf der Plattform ("Wo einlösen?": Karte, Filter Land/Bundesland, Sterne, Themen)
   → bucht DIREKT beim Hotel (Telefon, Website, E-Mail) und gibt an, mit Gutschein zu bezahlen
-  → Rezeption scannt QR / gibt Code ein → System zeigt Restwert, Gültigkeit, Status, Bindung
-     (bei Bindung an ein anderes Hotel: Hinweis "nur in Hotel Y einlösbar", Einlösung gesperrt)
-  → optional Reservierung (Hold) bei Buchung: Betrag wird geblockt, beim Check-out final eingelöst
-  → PIN-Eingabe durch Gast, Betrag + Buchungs-/Rechnungsnummer
+
+  Weg A – Einlösung BEI BUCHUNG (Fernabwicklung):
+  → Gast nennt Code + PIN (Telefon/E-Mail) oder gibt sie über einen Einlöse-Link des Hotels ein
+  → Hotel löst im Portal ein (Betrag = Anzahlung oder Gesamtbetrag), Pflichtfeld Buchungsnummer + Anreisedatum
+  → Einlösung ist als "Buchungseinlösung" markiert
+
+  Weg B – Einlösung VOR ORT (Check-in/Check-out, Restaurant, Spa):
+  → Rezeption scannt QR / gibt Code ein → Restwert, Gültigkeit, Status, Bindung
+  → PIN-Eingabe durch den Gast, Betrag + Rechnungsnummer
+
+  In beiden Fällen:
+  → Bindungsprüfung (bei Bindung an ein anderes Hotel: "nur in Hotel Y einlösbar", Einlösung gesperrt)
   → Einlösung (voll oder Teilbetrag) → Bindung an Hotel wird gesetzt
   → Beleg für Hotel + E-Mail an Inhaber:in mit Restwert und Hinweis auf Hotelbindung
 ```
 
 - Mehrere Gutscheine pro Aufenthalt kombinierbar, sofern sie offen oder an dieses Hotel gebunden sind.
-- **Storno** einer Einlösung innerhalb eines Zeitfensters (Standard 24 h) durch das Hotel, danach nur durch den Admin.
+- **Storno einer Vor-Ort-Einlösung** innerhalb eines Zeitfensters (Standard 24 h) durch das Hotel, danach nur durch den Admin.
+- **Stornierte Buchung bei Buchungseinlösung:** Storniert der Gast die Buchung, bucht das Hotel den Betrag **ganz
+  oder teilweise auf den Gutschein zurück**, entsprechend seinen Stornobedingungen (z. B. Rückbuchung abzüglich
+  Stornogebühr). Das ist bis zum Anreisedatum ohne Admin möglich. Wurde die Einlösung bereits abgerechnet, wird die
+  Rückbuchung in der nächsten Abrechnung **gegen die Auszahlung verrechnet** (inklusive anteiliger Provision).
+  Wird alles zurückgebucht und gibt es keine weitere Einlösung, ist der Gutschein wieder offen.
+- **Reservierung (Hold)** ohne sofortige Einlösung bleibt als optionale Funktion für später (z. B. PMS-Anbindung).
 - Später: Einlösung per **API/PMS-Schnittstelle**.
 
 ### 4.4 Abrechnung und Auszahlung
@@ -213,12 +270,21 @@ Inhaber:in sucht Hotel auf der Plattform ("Wo einlösen?": Karte, Filter Land/Bu
 ### 4.5 Hotel-Onboarding und Freischaltung
 
 ```
-Registrierung (Stammdaten, Land AT/DE, UID/USt-IdNr., Firmenbuch/Handelsregister, IBAN, Ansprechpartner,
-Bilder, Beschreibung, Themen-Tags, Partnervertrag)
-  → automatische Checks (UID über VIES, IBAN-Validierung)
-  → Admin prüft und schaltet frei: ENTWURF → IN_PRÜFUNG → AKTIV ↔ PAUSIERT → GEKÜNDIGT
+Bewerbung (offen für alle Hotels in AT/DE): Stammdaten, Land, UID/USt-IdNr., Firmenbuch/Handelsregister, IBAN,
+Ansprechpartner, Bilder, Beschreibung, Themen-Tags, optional ÖHV-Mitgliedsnummer
+  → automatische Checks (UID über VIES, IBAN-Validierung, Kontingent des Landes frei?)
+  → VORABPRÜFUNG durch MeinHotel (Checkliste: Betrieb aktiv, Gewerbeberechtigung, Bewertungen, Bonität/Auffälligkeiten)
+  → Partnervereinbarung (digital signiert, versioniert): Provision, Leistungsumfang, Auszahlung, Kündigung
+  → Freischaltung: BEWERBUNG → IN_PRÜFUNG → (WARTELISTE) → VERTRAG_OFFEN → AKTIV ↔ PAUSIERT → GEKÜNDIGT / ABGELEHNT
   → Hotel erscheint in der Hotelsuche
 ```
+
+**Kündigung:** Beide Seiten können die Partnervereinbarung kündigen (Frist im Vertrag, Vorschlag 3 Monate). MeinHotel
+kann bei schweren Verstößen fristlos kündigen. Bei Kündigung gilt:
+- Bereits eingelöste Buchungen muss das Hotel noch erfüllen.
+- Die Abrechnung bis zum Vertragsende läuft normal.
+- **An das Hotel gebundene Restwerte werden freigegeben** und gelten wieder bei allen Hotels.
+- Die Inhaber:innen werden informiert.
 
 Im Onboarding gibt das Hotel optional eine **ÖHV-Mitgliedsnummer** (oder die Zugehörigkeit zu einem anderen Partnerverband
 bzw. einer Kooperation) an. Nach der Prüfung wird es der passenden **Provisionsgruppe** zugeordnet (siehe 4.8).
@@ -253,10 +319,10 @@ gesteuert. So erhalten **ÖHV-Mitglieder** eine geringere Provision als Nicht-Mi
 
 | Baustein | Beispiel | Zweck |
 |---|---|---|
-| **Standard-Provision** | 12 % | gilt für alle Hotels ohne Gruppe |
-| **Provisionsgruppe** | „ÖHV-Mitglied" 8 %, „Hotelkooperation X" 9 %, „Pilot-/Early-Bird-Hotels" 6 % für 12 Monate | Konditionen für ganze Gruppen, zentral änderbar |
-| **Hotel-individuell** | „Hotel Seeblick" 7 % bis 31.12.2027 | Einzelverhandlung, Sonderfälle |
-| **Staffel (optional)** | bis 10.000 € Jahreseinlösung 10 %, darüber 8 % | Volumenanreiz |
+| **Standard-Provision** | **11 %** (entschieden) | gilt für alle Hotels ohne Gruppe |
+| **Provisionsgruppe** | **„ÖHV-Mitglied" 9 %** (entschieden); weitere Gruppen möglich, z. B. „Hotelkooperation X" oder „Pilot-Hotels" für 12 Monate | Konditionen für ganze Gruppen, zentral änderbar |
+| **Hotel-individuell** | „Hotel Seeblick" 8 % bis 31.12.2027 | Einzelverhandlung, Sonderfälle |
+| **Staffel (optional)** | z. B. ab 50.000 € Jahreseinlösung 1 Prozentpunkt weniger | Volumenanreiz |
 | **Fixgebühr (optional)** | +0,50 € je Einlösung oder Monatsgebühr | Kostendeckung |
 
 **Regeln:**
@@ -296,9 +362,9 @@ in Newslettern. Der **Gutscheinwert bleibt voll**, nur der **Kaufpreis sinkt** (
 
 | Einstellung | Beispiele |
 |---|---|
-| Art | Prozent (z. B. 5 %) oder Fixbetrag (z. B. 10 € je Gutschein) |
-| **Staffel nach Bestellwert** | ab 100 € 5 %, ab 500 € 7 %, ab 1.000 € 10 % |
-| **Staffel nach Menge** | ab 10 Gutscheinen 8 % (Firmenkunden) |
+| Art | Prozent (z. B. 3 %) oder Fixbetrag (z. B. 5 € je Gutschein) |
+| **Staffel nach Bestellwert** | ab 100 € 3 %, ab 500 € 4 %, ab 1.000 € 5 % |
+| **Staffel nach Menge** | ab 10 Gutscheinen 5 % (Firmenkunden) |
 | Gültigkeit | Zeitraum von/bis, Wochentage, Aktionszeitraum |
 | Limits | max. Einlösungen gesamt, je Käufer:in, max. Rabatt je Bestellung, Budget-Deckel der Kampagne (z. B. 5.000 € Rabatt gesamt) |
 | Geltungsbereich | alle Gutscheine, nur bestimmte Themen, Mindest- und Höchstbetrag |
@@ -309,8 +375,10 @@ in Newslettern. Der **Gutscheinwert bleibt voll**, nur der **Kaufpreis sinkt** (
 
 - **Das Hotel ist vom Käuferrabatt nicht betroffen.** Es erhält immer den **eingelösten Gutscheinwert abzüglich
   seiner Provision**. Der Rabatt ist Marketing- bzw. Vertriebsaufwand der Plattform (oder des Co-Finanzierers).
-- **Margenkontrolle:** Rabatt und Provision wirken gegeneinander. Ein Beispiel: ÖHV-Hotel mit 8 % Provision und
-  Käuferrabatt 10 % ergibt einen **negativen Deckungsbeitrag** von −2 % vor PSP-Kosten. Die Administration zeigt
+- **Margenkontrolle:** Rabatt und Provision wirken gegeneinander. Beim Kauf steht noch nicht fest, in welchem Hotel
+  eingelöst wird. Deshalb rechnet die Planung vorsichtig mit der **niedrigsten Provision (ÖHV 9 %)**. Ein Beispiel:
+  Käuferrabatt 10 % bei Einlösung in einem ÖHV-Hotel ergibt einen **negativen Deckungsbeitrag** von −1 % vor PSP-Kosten.
+  Ohne Co-Finanzierung sollte der Rabatt daher deutlich unter 9 % minus PSP-Kosten liegen. Die Administration zeigt
   deshalb je Kampagne eine **Margenvorschau** und warnt, wenn der Rabatt die erwartete Provision übersteigt.
 - **Missbrauchsschutz:** Rabattierte Gutscheine könnten mit Gewinn weiterverkauft werden (Arbitrage). Dagegen helfen
   Limits je Käufer:in, Domain- oder Listenbeschränkung, Budget-Deckel, Überwachung auffälliger Mengen und die Regel,
@@ -405,8 +473,10 @@ in Newslettern. Der **Gutscheinwert bleibt voll**, nur der **Kaufpreis sinkt** (
 
 ## 8. Geschäftsmodell und Kennzahlen (Planungsannahmen, nicht verifiziert)
 
-- Provision: über Gruppen und je Hotel konfigurierbar. Diskussionsbasis z. B. Standard 10–15 %, ÖHV-Mitglieder
-  einige Prozentpunkte darunter. Per Marktvergleich bzw. Hotelbefragung zu validieren.
+- Provision (entschieden): **Standard 11 %, ÖHV-Mitglieder 9 %**, weitere Gruppen und hotelindividuelle
+  Konditionen möglich.
+- Beispielrechnung je 100 € eingelöstem Gutscheinwert: Ertrag 11 € (Standard) bzw. 9 € (ÖHV), davon abzuziehen sind
+  PSP-Gebühren (beim Kauf) und gegebenenfalls ein Käuferrabatt.
 - Käuferrabatte: Vertriebskosten der Plattform. Faustregel für die Kampagnenplanung: Rabatt + PSP-Kosten < erwartete
   Provision, sonst nur mit Co-Finanzierung durch den Partner oder als bewusst begrenzte Marketingaktion.
 - **Deckungsbeitrag je Gutschein** = Provision bei Einlösung − Käuferrabatt − PSP-Gebühr (± Co-Finanzierung).
@@ -421,25 +491,41 @@ in Newslettern. Der **Gutscheinwert bleibt voll**, nur der **Kaufpreis sinkt** (
 
 | Phase | Inhalt | Ergebnis |
 |---|---|---|
-| **0 – Klärung (4–6 Wochen)** | Gesellschaftsgründung, Markenprüfung und -anmeldung „MeinHotel Gutschein", Rechtsgutachten AT + DE (Zahlungsdienste, AGB inkl. Hotelbindung, USt inkl. Rabatte), PSP-Auswahl, Rahmenvereinbarung mit der ÖHV (Mitgliedervorteil) | Go/No-Go |
-| **1 – MVP AT (ca. 3–4 Monate)** | Shop, Wertgutschein frei/Preset, PDF + E-Mail, Wallet, Kundenkonto, Hotelsuche, Hotel-Portal (Einlösen, Teilbetrag, Bindung, Storno), Admin, **Provisionsgruppen + Hotel-Konditionen (ÖHV-Gruppe)**, **Rabattcodes/-links mit Staffel**, monatliche Abrechnung mit Export | Pilot mit 20–50 österreichischen Hotels |
-| **2 – Rollout DE + Ausbau** | Deutsche Hotels, DE-Regeln, DATEV, Themengutscheine, Übertragen, Reservierung (Hold), automatisierte Auszahlung, Wallet-Push | Plattform AT + DE |
-| **3 – Skalierung** | Tauschbörse, App, PMS-Schnittstellen, Firmenkundenportal (Sammelbestellung, Rechnung), weitere Verbands- und Kooperationsgruppen in AT und DE | Marktposition |
+| **0 – Klärung (4–6 Wochen)** | GmbH-Gründung (AT), Markenprüfung und -anmeldung „MeinHotel Gutschein", Rechtsgutachten AT + DE zum begrenzten Netz (Wahl der Variante, Anzeige FMA/BaFin), AGB und Partnervereinbarung, steuerliche Prüfung (Ausstellerin, Rabatte), Gutscheinkonto bei der Bank, PSP-Auswahl, Rahmenvereinbarung mit der ÖHV (Mitgliedsnachweis) | Go/No-Go |
+| **1 – MVP AT (ca. 3–4 Monate)** | Shop, Wertgutschein frei/Preset, PDF + E-Mail, Wallet, Kundenkonto, Hotelsuche, Hotel-Portal (Einlösen vor Ort und bei Buchung, Teilbetrag, Bindung, Storno/Rückbuchung), Bewerbung + Vorabprüfung + Partnervertrag + Kontingent, Admin, **Provisionsgruppen + Hotel-Konditionen (ÖHV-Gruppe)**, **Rabattcodes/-links mit Staffel**, monatliche Abrechnung mit Export | Pilot mit 20–50 österreichischen Hotels |
+| **2 – Rollout DE + Ausbau** | Deutsche Hotels, DE-Regeln, DATEV, Themengutscheine, Übertragen, automatisierte Auszahlung, Wallet-Push | Plattform AT + DE |
+| **3 – Skalierung** | Tauschbörse, App, PMS-Schnittstellen inkl. Reservierung (Hold), Firmenkundenportal (Sammelbestellung, Rechnung), weitere Verbands- und Kooperationsgruppen in AT und DE | Marktposition |
 
 ---
 
-## 10. Offene Entscheidungen
+## 10. Entscheidungen und offene Punkte
 
-1. **Gesellschaft und Marke:** Rechtsform und Sitz (AT-GmbH?), Gesellschafter, Finanzierung. Markenrecherche für
-   „MeinHotel Gutschein" (EUIPO, Österreichisches Patentamt, DPMA) und Domains. Achtung: Die Bezeichnung
-   „meinhotel" wird bereits im ÖHV-Umfeld verwendet (meinhotel.at). Abgrenzung oder Lizenz klären, um
-   Verwechslung und Konflikte zu vermeiden.
-2. **Regulatorik:** begrenztes Netz oder lizenzierter Partner? Diese Frage ist für AT **und** DE separat zu prüfen.
-3. **Aussteller im steuerlichen Sinn:** Plattform oder Hotels (Vermittlungsmodell)?
-4. **Hotelbindung:** Freigabefrist bei Hotelpause (Vorschlag 6 Monate); soll die Bindung bei Übertragung bestehen bleiben?
-5. **Konditionen:** Höhe der Standard-Provision und des ÖHV-Vorteils; Nachweisverfahren für die Mitgliedschaft
-   (Datenaustausch mit der ÖHV datenschutzkonform regeln); Kampagnenregeln und maximaler Rabatt ohne Co-Finanzierung.
-6. **Teilnahmeregeln** für Hotels (offen für alle oder Mindestqualität? Blackout-Dates erlaubt und wie kommuniziert?).
+### 10.1 Getroffene Entscheidungen (3. Dezember 2026)
+
+| # | Thema | Entscheidung | Auswirkung im Konzept |
+|---|---|---|---|
+| 1 | Gesellschaft | **GmbH mit Sitz in Österreich**, Eigentümer und Gesellschafter sind **zwei Privatpersonen** | Impressum, AGB, Rechnungen, USt (AT-Unternehmen) |
+| 2 | Regulatorik | **Begrenztes Netz**: nur Hotelleistungen, begrenzte Zahl an Hotels (max. ca. 500 in AT) | 2.3: Kontingent je Land, Leistungsumfang im Partnervertrag, 1-Mio.-Überwachung |
+| 3 | Ausstellerin | **Die Plattform (GmbH) stellt aus**, das Hotel akzeptiert und löst ein, erhält Geld abzüglich Provision | 2.2: Verbindlichkeit, Breakage, Gutscheinkonto, Provisionsrechnung |
+| 4 | Einlösung | **Vor Ort oder bei Buchung** | 4.3: zwei Einlösewege, Rückbuchung bei Buchungsstorno |
+| 5 | Provision | **Standard 11 %, ÖHV-Mitglieder 9 %** | 4.8, 8, Margenkontrolle 4.9 |
+| 6 | Teilnahme | **Offen für alle**; Aufnahme nach Vorabprüfung durch Partnervereinbarung; Kündigung durch beide Seiten möglich | 4.5: Bewerbung, Warteliste, Vertrag, Kündigungsfolgen |
+
+### 10.2 Noch offen
+
+1. **Gesellschafter:** Namen, Anteile, Geschäftsführung, Finanzierung und Stammkapital festlegen.
+2. **Marke:** Markenrecherche für „MeinHotel Gutschein" (EUIPO, Österreichisches Patentamt, DPMA) und Domains.
+   **Achtung:** Die Bezeichnung „meinhotel" wird bereits im ÖHV-Umfeld verwendet (meinhotel.at). Abgrenzung oder
+   Lizenz klären, um Verwechslung und Konflikte zu vermeiden. Das ist für eine von der ÖHV unabhängige GmbH
+   besonders wichtig.
+3. **Begrenztes Netz:** Welche Variante nach EBA-Leitlinien (begrenztes Netz oder begrenzte Auswahl)? Kontingent für
+   **Deutschland** (Vorschlag: analog, z. B. max. 500)? Gilt das Kontingent je Land oder gesamt?
+4. **Hotelbindung:** Als Standard übernommen, bis zu einer anderen Entscheidung: Freigabe gebundener Restwerte bei
+   Hotelpause nach 6 Monaten; die Bindung bleibt bei Übertragung bestehen.
+5. **ÖHV-Mitgliedsnachweis:** Verfahren und Datenaustausch mit der ÖHV (datenschutzkonform, Rahmenvereinbarung).
+6. **Rabattkampagnen:** Maximaler Rabatt ohne Co-Finanzierung (Vorschlag: höchstens 5 %).
+7. **Vorabprüfung:** Konkrete Aufnahmekriterien (Checkliste), Kündigungsfrist der Partnervereinbarung (Vorschlag
+   3 Monate), Umgang mit Blackout-Dates.
 
 ---
 
