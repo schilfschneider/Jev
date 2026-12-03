@@ -1,4 +1,4 @@
-# Hotelgutschein-Plattform DACH – Projektunterlagen
+# Hotelgutschein-Plattform Österreich & Deutschland – Projektunterlagen
 
 | Dokument | Inhalt |
 | --- | --- |
